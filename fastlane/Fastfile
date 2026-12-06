@@ -1,0 +1,16 @@
+# Referencia de automatizacion con Fastlane (no es necesario para generar el APK).
+# Requiere: gem install fastlane  y una cuenta de servicio de Google Play (archivo JSON).
+default_platform(:android)
+
+platform :android do
+  desc "Compila y firma el AAB de LogiRuta Cliente y lo sube a la pista interna de Google Play"
+  lane :interna do
+    gradle(task: "bundle", flavor: "Cliente", build_type: "Release")
+    upload_to_play_store(
+      track: "internal",
+      package_name: "mx.logiruta.cliente",
+      json_key: ENV["PLAY_JSON_KEY"],
+      skip_upload_apk: true
+    )
+  end
+end
